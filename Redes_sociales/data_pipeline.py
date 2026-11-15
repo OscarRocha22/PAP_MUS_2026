@@ -6,7 +6,7 @@ import pandas as pd
 # Paths
 ROOT_DIR = Path(__file__).resolve().parent
 RAW_PATH = ROOT_DIR / "data" / "raw" / "facebook_3months.json"      # .json (array) or .jsonl/.ndjson
-CLEAN_PATH = ROOT_DIR / "data" / "clean" / "facebook_3months.csv"
+PROCESSED_PATH = ROOT_DIR / "data" / "processed" / "facebook_3months.csv"
 
 # Column mapping: JSON path -> clean column name.
 # Paths use "/" between keys and numeric segments to index into lists,
@@ -63,7 +63,6 @@ def get_path(record, path, default=None):
 
 
 def iter_records(path):
-    """Yield one post (dict) at a time from a .json array or a .jsonl file."""
     path = Path(path)
     with open(path, encoding="utf-8") as f:
         if path.suffix.lower() in {".jsonl", ".ndjson"}:
@@ -77,7 +76,6 @@ def iter_records(path):
 
 
 def clean_records(records):
-    """Extract only the mapped fields from each raw post -> clean DataFrame."""
     rows = [
         {new: get_path(rec, old) for old, new in MAPPING_COLS.items()}
         for rec in records
@@ -91,9 +89,9 @@ def clean_records(records):
 def main():
     df_clean = clean_records(iter_records(RAW_PATH))
 
-    CLEAN_PATH.parent.mkdir(parents=True, exist_ok=True)
-    df_clean.to_csv(CLEAN_PATH, index=False)
-    print(f"Dataset cleaned successfully! {len(df_clean)} rows -> {CLEAN_PATH}")
+    PROCESSED_PATH.parent.mkdir(parents=True, exist_ok=True)
+    df_clean.to_csv(PROCESSED_PATH, index=False)
+    print(f"Dataset cleaned successfully! {len(df_clean)} rows -> {PROCESSED_PATH}")
 
 
 if __name__ == "__main__":
