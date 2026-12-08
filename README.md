@@ -26,7 +26,7 @@ PAP_MUS_2026/
 │   ├── fix_encoding.py            <- Corrige acentos y caracteres dañados
 │   └── data/
 │       ├── raw/                   <- Listado original de notas por año
-│       ├── interim/               <- Notas con su texto descargado
+│       ├── processed/             <- Notas con su texto descargado
 │       ├── clean/                 <- Notas válidas, listas para analizar
 │       └── error/                 <- Notas que no se pudieron descargar
 │
